@@ -1,0 +1,146 @@
+﻿@*@{
+        ViewBag.Title = "Confirm Borrow";
+        var borrowID = ViewBag.BorrowID as string;
+        var userID = ViewBag.UserID as string;
+        var approvedBooks = ViewBag.ApprovedBooks as List<Tuple<string, string>>;
+        var allBooks = ViewBag.AllAvailableBooks as List<Tuple<string, string>>;
+        var currentBorrowedBooks = ViewBag.CurrentBorrowedBooks as List<Tuple<string, string>>;
+
+    }
+
+    <h2>Confirm Borrow</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <p><strong>User ID:</strong> @userID</p>
+    <p><strong>Borrow ID:</strong> @borrowID</p>
+
+    <form method="post" action="@Url.Action("CreateBorrowDetail", "Librarian")">
+        <input type="hidden" name="BorrowID" value="@borrowID" />
+        <input type="hidden" name="UserID" value="@userID" />
+
+        @if (currentBorrowedBooks != null && currentBorrowedBooks.Count > 0)
+        {
+            <h4>Books Currently Borrowed (Not Returned):</h4>
+            <table class="table table-bordered table-hover table-warning">
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Title</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var book in currentBorrowedBooks)
+                    {
+                        <tr>
+                            <td>@book.Item1</td>
+                            <td>@book.Item2</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else if (allBooks != null && allBooks.Count > 0)
+        {
+            <div class="form-group">
+                <label>Chọn sách:</label>
+                <select name="SelectedBookIDs[]" multiple class="form-control" required>
+                    @foreach (var book in allBooks)
+                    {
+                        <option value="@book.Item1">@book.Item1 - @book.Item2</option>
+                    }
+                </select>
+                <small class="form-text text-muted">Hold Ctrl to select multiple books.</small>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">⚠️ No available books to borrow.</div>
+        }
+
+        <div class="form-group mt-3">
+            <label>Borrow Date:</label>
+            <input type="date" name="BorrowDate" required value="@DateTime.Now.ToString("yyyy-MM-dd")" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+        </div>
+
+        <div class="form-group mt-2">
+            <label>Due Date:</label>
+            <input type="date" name="DueDate" required value="@DateTime.Now.AddDays(7).ToString("yyyy-MM-dd")" min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" />
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3">Confirm Borrow</button>
+        <a href="@Url.Action("ApprovedUsers", "Librarian")" class="btn btn-secondary mt-3">Back</a>
+    </form>*@
+
+
+
+@{
+    var requestedBooks = ViewBag.RequestedBooks as List<Tuple<string, string>>;
+    var approvedBooks = ViewBag.ApprovedBooks as List<Tuple<string, string>>;
+    var allBooks = ViewBag.AllAvailableBooks as List<Tuple<string, string>>;
+    var borrowID = ViewBag.BorrowID as string;
+    var userID = ViewBag.UserID as string;
+
+    var borrowDate = ViewBag.ApprovedDate != null ? (DateTime)ViewBag.ApprovedDate : DateTime.Now;
+    var dueDate = borrowDate.AddDays(15);
+}
+
+<h3>📚 Borrow Book Details</h3>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@using (Html.BeginForm("CreateBorrowDetail", "PendingRequests", FormMethod.Post))
+{
+    @Html.Hidden("BorrowID", borrowID)
+    @Html.Hidden("UserID", userID)
+    @Html.Hidden("BorrowDate", borrowDate.ToString("yyyy-MM-dd"))
+    @Html.Hidden("DueDate", dueDate.ToString("yyyy-MM-dd"))
+
+    if (approvedBooks != null && approvedBooks.Count > 0)
+    {
+        <table class="table table-bordered table-success">
+            <thead><tr><th>Book ID</th><th>Title</th></tr></thead>
+            <tbody>
+                @foreach (var book in approvedBooks)
+                {
+                    <tr><td>@book.Item1</td><td>@book.Item2</td></tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    if (requestedBooks != null && requestedBooks.Count > 0)
+    {
+        <h4>📋 Requested Books:</h4>
+        <table class="table table-bordered table-warning">
+            <thead><tr><th>Book ID</th><th>Title</th></tr></thead>
+            <tbody>
+                @foreach (var book in requestedBooks)
+                {
+                    <tr><td>@book.Item1</td><td>@book.Item2</td></tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <div class="form-group">
+        <label>Borrow Date</label>
+        <p class="form-control-plaintext">@borrowDate.ToString("yyyy-MM-dd")</p>
+    </div>
+
+    <div class="form-group">
+        <label>Due Date</label>
+        <p class="form-control-plaintext">@dueDate.ToString("yyyy-MM-dd")</p>
+    </div>
+
+}

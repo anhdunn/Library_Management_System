@@ -1,0 +1,84 @@
+﻿@model List<DoAnCoSo.Models.Book>
+
+@{
+    ViewBag.Title = "Book Registration Cart";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">🛒 Book Registration Cart</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">Your cart is currently empty.</div>
+        <a href="@Url.Action("StudentDashboard", "Student")" class="btn btn-primary">⬅️ Continue Browsing</a>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover shadow-sm">
+            <thead class="table-primary">
+                <tr>
+                    <th>Image</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Publisher</th>
+                    <th>Year</th>
+                    <th>Available</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@Url.Content("~/BookImages/" + (string.IsNullOrEmpty(book.BookImage) ? "default-book-image.png" : book.BookImage))"
+                                 width="50" height="75" alt="Book Image" />
+                        </td>
+                        <td>@book.Title</td>
+                        <td>@book.Author</td>
+                        <td>@book.Publisher</td>
+                        <td>@book.YearPublished</td>
+                        <td>@book.AvailableCopies</td>
+                        <td>
+                            <a class="btn btn-sm btn-danger"
+                               href="@Url.Action("RemoveFromCartBook", "Cart", new { id = book.BookID.Trim() })">🗑 Remove</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="mt-4 d-flex justify-content-between">
+            @{
+                var cart = Session["Cart"] as List<DoAnCoSo.Models.Book> ?? new List<DoAnCoSo.Models.Book>();
+                int maxBooksAllowed = 5;
+            }
+            @if (TempData["CartMessage"] != null)
+            {
+                <div class="alert alert-warning text-center">@TempData["CartMessage"]</div>
+            }
+            @if (cart.Count > maxBooksAllowed)
+            {
+                <div class="alert alert-danger text-center mt-3 w-100">
+                    ❌ You have exceeded the maximum number of books allowed to register.
+                    The limit is @maxBooksAllowed books.
+                </div>
+            }
+            else if (cart.Count == 0)
+            {
+                <div class="alert alert-warning text-center mt-3 w-100">
+                    ⚠️ Your cart is empty. Please add books before submitting.
+                </div>
+            }
+
+            <form action="@Url.Action("BorrowRequest", "Student")" method="post">
+                <button type="submit"
+                        class="btn btn-success"
+                        @(cart.Count == 0 || cart.Count > maxBooksAllowed ? "disabled" : "")>
+                    ✅ Submit Registration
+                </button>
+            </form>
+        </div>
+
+    }
+</div>

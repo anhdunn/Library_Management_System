@@ -1,0 +1,51 @@
+﻿@model List<DoAnCoSo.Models.Reservation>
+
+@{
+    ViewBag.Title = "Pending Reservations";
+}
+
+<h2 class="mb-4">Pending Reservations</h2>
+
+@if (Model.Count == 0)
+{
+    <p>No pending reservations.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>User</th>
+                <th>Reservation Date</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.BookTitle</td>
+                    <td>@item.UserID</td>
+                    <td>@item.ReservationDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Status</td>
+                    <td>
+                        @using (Html.BeginForm("ApproveReservation", "Reservation", FormMethod.Post))
+                        {
+                            @Html.Hidden("id", item.ReservationID)
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        }
+                        @using (Html.BeginForm("RejectReservation", "Reservation", FormMethod.Post))
+                        {
+                            @Html.Hidden("id", item.ReservationID)
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

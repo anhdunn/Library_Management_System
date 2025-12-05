@@ -1,0 +1,36 @@
+﻿@model List<DoAnCoSo.Models.Categories>
+
+@{
+    ViewBag.Title = "Category List";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">📚 Category List</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No categories found.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover shadow-sm">
+            <thead class="table-secondary">
+                <tr>
+                    <th>Category ID</th>
+                    <th>Category Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td>@category.category_id</td>
+                        <td>@category.category_name</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <a href="@Url.Action("AddCategory", "Librarian")" class="btn btn-primary mt-3">➕ Add New Category</a>
+</div>

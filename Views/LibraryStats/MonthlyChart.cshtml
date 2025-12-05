@@ -1,0 +1,59 @@
+﻿@model List<DoAnCoSo.Models.MonthlyBorrowStat>
+@{
+    ViewBag.Title = "Monthly Borrowing Statistics";
+    var labels = string.Join(",", Model.Select(x => "'Month " + x.Month + "'"));
+    var data = string.Join(",", Model.Select(x => x.Total));
+}
+
+<h2>@ViewBag.Title</h2>
+
+<canvas id="borrowChart" width="900" height="450"></canvas>
+<style>
+    #borrowChart {
+        max-width: 900px;
+        max-height: 450px;
+        margin: 20px auto;
+        display: block;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('borrowChart').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [@Html.Raw(labels)],
+            datasets: [{
+                label: '@ViewBag.ChartLabel',
+                data: [@Html.Raw(data)],
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                    stepSize: 1,    
+                    precision: 0     
+                    },
+                    title: {
+                    display: true,
+                    text: '@ViewBag.ChartLabel'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Month'
+                    }
+                }
+            }
+        }
+    });
+</script>

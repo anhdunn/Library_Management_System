@@ -1,0 +1,69 @@
+﻿@model IEnumerable<DoAnCoSo.Models.BorrowDetailViewModel>
+
+@{
+    ViewBag.Title = "My Borrowed Books";
+}
+<a href="@Url.Action("StudentDashboard", "Student")" class="btn btn-secondary mt-3">Back</a>
+<div class="container mt-5">
+    <h2 class="mb-4">📚 List of Books You Are Borrowing</h2>
+
+    <table class="table table-striped table-bordered table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">📕 Book ID</th>
+                <th scope="col">📖 Title</th>
+                <th scope="col">📅 Borrow Date</th>
+                <th scope="col">📅 Due Date</th>
+                <th scope="col">🔖 Status</th>
+                <th scope="col">⚙️ Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted">You are not borrowing any books.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.BookID</td>
+                        <td>@item.Title</td>
+                        <td>@item.BorrowDate.ToString("dd/MM/yyyy")</td>
+                        <td>@item.DueDate.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            @if (item.IsReturnRequested)
+                            {
+                                <span class="badge bg-success">Return requested</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Not requested</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!item.IsReturnRequested)
+                            {
+                                using (Html.BeginForm("RequestReturn", "Student", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.Hidden("borrowId", item.BorrowID)
+                                    @Html.Hidden("bookId", item.BookID)
+                                    <button type="submit" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-send"></i> Request Return
+                                    </button>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-success">✔️ Requested</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,122 @@
+﻿@model DoAnCoSo.Models.Book
+
+@{
+    ViewBag.Title = "Edit Book";
+}
+
+<h2>Edit Book</h2>
+
+@using (Html.BeginForm("EditBook", "Librarian", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.BookID)
+    @Html.HiddenFor(model => model.BookImage)
+    <div class="form-grid">
+        <div class="form-item">
+            @Html.LabelFor(model => model.Title)
+            @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Title)
+        </div>
+
+        <div class="form-item">
+            @Html.LabelFor(model => model.Author)
+            @Html.TextBoxFor(model => model.Author, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Author)
+        </div>
+
+        <div class="form-item">
+            @Html.LabelFor(model => model.Publisher)
+            @Html.TextBoxFor(model => model.Publisher, new { @class = "form-control" })
+        </div>
+
+        <div class="form-item">
+            @Html.LabelFor(model => model.YearPublished)
+            @Html.TextBoxFor(model => model.YearPublished, new { @class = "form-control", type = "number" })
+        </div>
+
+        <div class="form-item">
+            @Html.Label("Category")
+            @Html.DropDownListFor(model => model.CategoryID, (IEnumerable<SelectListItem>)ViewBag.Categories, "-- Select a category --", new { @class = "form-control" })
+        </div>
+
+        <div class="form-item">
+            @Html.LabelFor(model => model.TotalCopies)
+            @Html.TextBoxFor(model => model.TotalCopies, new { @class = "form-control", type = "number" })
+        </div>
+
+        <div class="form-item">
+            @Html.LabelFor(model => model.AvailableCopies)
+            @Html.TextBoxFor(model => model.AvailableCopies, new { @class = "form-control", type = "number" })
+        </div>
+
+        <div class="form-item">
+            @Html.Label("Book Image")
+            <input type="file" name="BookImageFile" class="form-control" />
+            @if (!string.IsNullOrEmpty(Model.BookImage))
+            {
+                <p>Hiện tại: <img src="~/Content/BookImages/@Model.BookImage" style="max-height:100px;" /></p>
+            }
+        </div>
+
+        <div class="form-item">
+            @Html.LabelFor(model => model.Description)
+            @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 4, maxlength = 500 })
+        </div>
+
+        <div class="form-item">
+            @Html.Label("Status")
+            @Html.CheckBoxFor(model => model.Status) Circulating?
+        </div>
+
+        <div class="form-item">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="@Url.Action("LibrarianDashboard", "Librarian")" class="btn btn-secondary">Cancel</a>
+        </div>
+    </div>
+}
+
+<style>
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 15px;
+    }
+
+    .form-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-control {
+        padding: 6px 8px;
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        background-color: #007acc;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .btn-primary:hover {
+            background-color: #005f99;
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 4px;
+        text-decoration: none;
+        display: inline-block;
+        margin-left: 10px;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+</style>

@@ -1,0 +1,23 @@
+﻿@{
+    ViewBag.Title = "Change Password";
+}
+
+<h2>Forgot Password</h2>
+
+@using (Html.BeginForm("SendEmail", "Account", FormMethod.Post))
+{
+    <div>
+        <label>Your Email:</label>
+        <input type="email" name="email" required />
+    </div>
+    <button type="submit">Send Verification Code</button>
+}
+
+@if (ViewBag.Success != null)
+{
+    <p style="color:green;">@ViewBag.Success</p>
+}
+@if (ViewBag.Error != null)
+{
+    <p style="color:red;">@ViewBag.Error</p>
+}

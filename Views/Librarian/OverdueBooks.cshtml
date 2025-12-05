@@ -1,0 +1,37 @@
+﻿@model IEnumerable<DoAnCoSo.Models.OverdueBook>
+
+<h2 style="text-align: center; color: #2c3e50;">List of Overdue Borrowed Books</h2>
+<a href="@Url.Action("LibrarianDashboard", "Librarian")" class="btn btn-secondary mb-3">
+    ← Back to Dashboard
+</a>
+<table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead>
+        <tr style="background-color: #34495e; color: #ecf0f1;">
+            <th style="padding: 10px; border: 1px solid #ddd;">User ID</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Borrow ID</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Book ID</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Title</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Author</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Borrow Date</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Due Date</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">User Email</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">User Phone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr style="background-color: #f9f9f9;">
+                <td style="padding: 8px; border: 1px solid #ddd;">@item.UserID</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">@item.BorrowID</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">@item.BookID</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">@item.Title</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">@item.Author</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">@item.BorrowDate.ToString("dd/MM/yyyy")</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">@item.DueDate.ToString("dd/MM/yyyy")</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">@item.UserEmail</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">@item.UserPhone</td>
+            </tr>
+        }
+    </tbody>
+</table>

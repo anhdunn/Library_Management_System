@@ -1,0 +1,33 @@
+﻿@model List<DoAnCoSo.Models.BorrowDetails>
+
+<h2>Your Borrow Books</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Borrow ID</th>
+            <th>Book ID</th>
+            <th>Quantity</th>
+            <th>Borrow Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BorrowID</td>
+                <td>@item.BookID</td>
+                <td>@item.Quantity</td>
+                <td>@(item.BorrowDate.HasValue ? item.BorrowDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+                <td>@(item.DueDate.HasValue ? item.DueDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+                <td>@(item.ReturnDate.HasValue ? item.ReturnDate.Value.ToString("yyyy-MM-dd") : "Not returned")</td>
+
+                <td>@item.Status</td>
+            </tr>
+        }
+    </tbody>
+
+</table>

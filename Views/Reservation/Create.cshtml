@@ -1,0 +1,19 @@
+﻿@{
+    ViewBag.Title = "Reserve Book";
+}
+
+<h2>Reserve Book</h2>
+
+@using (Html.BeginForm("Create", "Reservation", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="bookId" value="@ViewBag.BookID" />
+    <input type="hidden" name="userId" value="@Session["UserID"]" />
+
+    <div class="form-group">
+        <p>Are you sure you want to reserve this book?</p>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+    @Html.ActionLink("Cancel", "StudentDashboard", "Student", null, new { @class = "btn btn-default" })
+}

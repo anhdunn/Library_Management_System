@@ -1,0 +1,118 @@
+﻿@model List<DoAnCoSo.Models.Borrowing>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <!-- Popup overlay thông báo thành công -->
+    <div class="notification-overlay" id="notificationOverlay">
+        <div class="notification-box text-center position-relative">
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close" onclick="closeNotification()"></button>
+
+            <i class="bi bi-check-circle-fill text-success fs-1 mb-3"></i>
+            <p class="fs-5 mb-4">@TempData["Success"]</p>
+
+            @*<a href="@Url.Action("LibrarianDashboard", "Librarian")" class="btn btn-outline-primary px-4 py-2 fw-semibold me-2">
+                    Back to Dashboard
+                </a>*@
+            <button type="button" class="btn btn-primary px-4 py-2 fw-semibold" onclick="closeNotification()">
+                OK
+            </button>
+        </div>
+    </div>
+}
+
+<a href="@Url.Action("LibrarianDashboard", "Librarian")" class="btn btn-secondary mb-3">Back</a>
+<div class="row mb-3">
+    <div class="col-md-3">
+        <label for="roleFilter" class="form-label fw-bold">Filter by User Role:</label>
+        <select id="roleFilter" class="form-select">
+            <option value="All">All</option>
+            <option value="Teacher">Teacher</option>
+            <option value="Student">Student</option>
+        </select>
+    </div>
+</div>  
+<table class="table">
+    <thead>
+        <tr>
+            <th>Borrow ID</th>
+            <th>User ID</th>
+            <th>User Role</th>
+            <th>Is Approved</th>
+            @*<th>Approved By</th>
+                <th>Approved Date</th>
+                <th>Request Date</th>*@
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BorrowID</td>
+                <td>@item.UserID</td>
+                <td>@item.UserRole</td>
+
+                <td>@item.IsApproved</td>
+                @*<td>@item.ApprovedBy</td>
+                    <td>@(item.ApprovedDate?.ToString("dd/MM/yyyy") ?? "")</td>
+                    <td>@(item.RequestDate?.ToString("dd/MM/yyyy") ?? "N/A")</td>*@
+
+                <td>
+                    <form method="post" action="@Url.Action("Approve", "PendingRequests")">
+                        <input type="hidden" name="id" value="@item.BorrowID" />
+                        <button type="submit" class="btn btn-primary">Approve</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<style>
+    .notification-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1050;
+    }
+
+    .notification-box {
+        background-color: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        max-width: 400px;
+        width: 90%;
+    }
+</style>
+<script>
+    function closeNotification() {
+        document.getElementById('notificationOverlay').style.display = 'none';
+    }
+</script>
+<script>
+    document.getElementById("roleFilter").addEventListener("change", function () {
+        var selectedRole = this.value.toLowerCase();
+        var rows = document.querySelectorAll("table tbody tr");
+
+        rows.forEach(function (row) {
+            var role = row.querySelector("td:nth-child(6)")?.innerText.toLowerCase(); // cột User Role
+            if (selectedRole === "all" || role === selectedRole) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    });
+</script>

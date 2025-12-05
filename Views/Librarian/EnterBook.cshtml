@@ -1,0 +1,188 @@
+﻿@model DoAnCoSo.Models.Book
+@{
+    ViewBag.Title = "Enter New Book";
+}
+@if (TempData["Success"] != null)
+{
+    <div style="max-width:850px; margin: 10px auto 20px; padding: 12px 20px; background-color: #d4edda; color: #155724; border-radius: 6px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        @TempData["Success"]
+    </div>
+}
+<h2 class="form-title">📚 ADD BOOK TO INVENTORY</h2>
+
+@using (Html.BeginForm("EnterBook", "Librarian", FormMethod.Post, new { enctype = "multipart/form-data", @class = "book-form" }))
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-grid">
+    <div class="form-item">
+        @Html.LabelFor(m => m.BookID, "Book ID")
+        @Html.TextBoxFor(m => m.BookID, new { @class = "form-control", placeholder = "Enter book ID..." })
+        @Html.ValidationMessageFor(m => m.BookID, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-item">
+        @Html.LabelFor(m => m.Title, "Title")
+        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-item">
+        @Html.LabelFor(m => m.Author, "Author")
+        @Html.TextBoxFor(m => m.Author, new { @class = "form-control" })
+    </div>
+
+    <div class="form-item">
+        @Html.LabelFor(m => m.Publisher, "Publisher")
+        @Html.TextBoxFor(m => m.Publisher, new { @class = "form-control" })
+    </div>
+
+    <div class="form-item">
+        @Html.LabelFor(m => m.YearPublished, "Year Published")
+        @Html.TextBoxFor(m => m.YearPublished, new { @class = "form-control", type = "number", min = 1950, max = DateTime.Now.Year })
+        @Html.ValidationMessageFor(m => m.YearPublished, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-item">
+        @Html.LabelFor(m => m.CategoryID, "Category")
+        @Html.DropDownListFor(m => m.CategoryID, (List<SelectListItem>)ViewBag.Categories, "-- Select category --", new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.CategoryID, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-item">
+        @Html.LabelFor(m => m.TotalCopies, "Total Copies")
+        @Html.TextBoxFor(m => m.TotalCopies, new { @class = "form-control", type = "number", min = 0 })
+    </div>
+
+    <div class="form-item">
+        @Html.LabelFor(m => m.AvailableCopies, "Available Copies")
+        @Html.TextBoxFor(m => m.AvailableCopies, new { @class = "form-control", type = "number", min = 0 })
+    </div>
+
+    <div class="form-item">
+        @Html.Label("Book Cover")
+        <input type="file" name="BookImageFile" class="form-control" />
+    </div>
+
+    <div class="form-item-full">
+        @Html.LabelFor(m => m.Description, "Description")
+        @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 4, maxlength = 500 })
+    </div>
+
+    <div class="form-item-full">
+        @Html.LabelFor(m => m.Status, "Status: Circulating?")
+        @Html.CheckBoxFor(m => m.Status)
+    </div>
+    <div class="form-item-full">
+        @Html.LabelFor(m => m.CreatedDate, "Created Date")
+        <input type="datetime-local" name="CreatedDate" class="form-control"
+               value="@(Model?.CreatedDate.HasValue == true
+                ? Model.CreatedDate.Value.ToString("yyyy-MM-ddTHH:mm")
+                : DateTime.Now.ToString("yyyy-MM-ddTHH:mm"))" />
+    </div>
+</div>
+
+    <div class="submit-wrap">
+        <button type="submit" class="btn-submit">💾 Save</button>
+        <button type="button" class="btn-back" onclick="window.location='@Url.Action("LibrarianDashboard", "Librarian")'">🔙 Back</button>
+    </div>
+}
+
+<style>
+    .form-title {
+        text-align: center;
+        color: #004080;
+        margin-bottom: 20px;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .book-form {
+        max-width: 850px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-item, .form-item-full {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-control {
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+    }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+            outline: none;
+        }
+
+    .submit-wrap {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 30px;
+    }
+
+    .btn-submit {
+        width: auto;
+        min-width: 100px;
+        height: 40px;
+        font-size: 14px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+    .btn-back {
+        width: auto;
+        min-width: 100px;
+        height: 40px;
+        font-size: 14px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-back:hover {
+            background-color: #0056b3;
+        }
+</style>

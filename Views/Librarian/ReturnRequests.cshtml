@@ -1,0 +1,49 @@
+﻿@model IEnumerable<DoAnCoSo.Models.BorrowDetailViewModel>
+
+@{
+    ViewBag.Title = "Return Requests";
+}
+
+<h2>Return Requests</h2>
+<a href="@Url.Action("LibrarianDashboard", "Librarian")" class="btn btn-secondary mb-3">
+    ← Back
+</a>
+@if (!Model.Any())
+{
+    <p>No return requests found.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Borrow ID</th>
+                <th>Book ID</th>
+                <th>Title</th>
+                <th>Borrow Date</th>
+                <th>Due Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.BorrowID</td>
+                    <td>@item.BookID</td>
+                    <td>@item.Title</td>
+                    <td>@item.BorrowDate.ToShortDateString()</td>
+                    <td>@item.DueDate.ToShortDateString()</td>
+                    <td>
+                        @using (Html.BeginForm("ConfirmReturn", "Librarian", FormMethod.Post))
+                        {
+                            @Html.Hidden("borrowId", item.BorrowID)
+                            @Html.Hidden("bookId", item.BookID)
+                            <button type="submit" class="btn btn-success">Confirm Return</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

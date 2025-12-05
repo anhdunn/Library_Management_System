@@ -1,0 +1,34 @@
+﻿@model DoAnCoSo.Models.Categories
+
+@{
+    ViewBag.Title = "Add Category";
+}
+
+<div class="container mt-5">
+    <h2>Add New Category</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @using (Html.BeginForm("AddCategory", "Librarian", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.category_id)
+            @Html.TextBoxFor(m => m.category_id, new { @class = "form-control", placeholder = "Enter Category ID" })
+            @Html.ValidationMessageFor(m => m.category_id)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.category_name)
+            @Html.TextBoxFor(m => m.category_name, new { @class = "form-control", placeholder = "Enter Category Name" })
+            @Html.ValidationMessageFor(m => m.category_name)
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">➕ Add Category</button>
+        <a href="@Url.Action("CategoryList", "Librarian")" class="btn btn-secondary mt-3 ms-2">⬅ Back to List</a>
+    }
+</div>

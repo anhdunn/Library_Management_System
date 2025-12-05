@@ -1,0 +1,99 @@
+﻿@model List<DoAnCoSo.Models.Book>
+@{
+    ViewBag.Title = "Book Catalog";
+    var categories = ViewBag.Categories as List<SelectListItem>;
+}
+<h2>📚 Book Catalog</h2>
+
+<!-- Form lọc theo danh mục -->
+<form method="get" action="@Url.Action("Catalog", "Home")" class="form-inline mb-3">
+    @*<label>Filter by Category:</label>*@
+    <select name="category" class="form-control mx-2">
+        <option value="">-- All Categories --</option>
+        @foreach (var cat in categories)
+        {
+            <option value="@cat.Value" @(Request["category"] == cat.Value ? "selected" : "")>@cat.Text</option>
+        }
+    </select>
+
+    @*<input type="text" name="searchTitle" class="form-control mx-2" placeholder="Search by title or author" value="@Request["searchTitle"]" />*@
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<!-- Danh sách sách -->
+@if (Model != null && Model.Any())
+{
+    <div class="book-container">
+        @foreach (var book in Model)
+        {
+            <div class="book-card">
+                <h4>@book.Title</h4>
+                <img src="@Url.Content("~/BookImages/" + book.BookImage)"
+                     alt="@book.Title"
+                     style="max-width:150px; max-height:200px; border-radius: 8px;" />
+                @*<p><strong>ID:</strong> @book.BookID</p>*@
+                <p><strong>Author:</strong> @book.Author</p>
+                <p><strong>Publisher:</strong> @book.Publisher</p>
+                <p><strong>Year:</strong> @book.YearPublished</p>
+                <p><strong>Description:</strong>@book.Description</p>
+                <p><strong>Status:</strong> @(book.Status ? "Available" : "Discontinued")</p>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>No books found.</p>
+}
+<style>
+    .book-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .book-card {
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease;
+        text-align: center;
+    }
+
+        .book-card:hover {
+            transform: scale(1.02);
+        }
+
+        .book-card img {
+            max-width: 120px;
+            max-height: 180px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .book-card h4 {
+            color: #004080;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .book-card p {
+            font-size: 14px;
+            margin: 4px 0;
+        }
+
+    .form-inline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .form-inline select,
+        .form-inline button {
+            min-width: 200px;
+        }
+</style>

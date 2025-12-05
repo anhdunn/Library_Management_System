@@ -1,0 +1,178 @@
+﻿@model List<DoAnCoSo.Models.Book>
+@{
+    ViewBag.Title = "Librarian Dashboard";
+}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="@Url.Action("LibrarianDashboard", "Librarian")">📚 Library System</a>
+
+        <div class="d-flex align-items-center">
+            <a class="nav-link text-white position-relative me-3" href="@Url.Action("Request", "PendingRequests")" title="Pending Requests">
+                🔔
+                <span id="requestNotification" class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill">
+                    0
+                </span>
+            </a>
+            <span class="text-white me-3">👤 @Session["UserID"]</span>
+            <a href="@Url.Action("Logout", "Account")" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="sidebar">
+    <h4>@Session["UserID"]</h4>
+    <ul>
+        <li><a href="@Url.Action("ManageUsers", "Librarian")">User List</a></li>
+        <li><a href="@Url.Action("CategoryList", "Librarian")">View Categories</a></li>
+        <li><a href="@Url.Action("Request", "PendingRequests")">Pending Requests</a></li>
+        <li><a href="@Url.Action("ApprovedUsers", "PendingRequests")">Approval User List</a></li>
+        <li><a href="@Url.Action("ReturnRequests", "Librarian")">Return Requests</a></li>
+        <li><a href="@Url.Action("PendingReservations", "Reservation")">Pending Reservation</a></li>
+        <li><a href="@Url.Action("OverdueBooks", "Librarian")">Overdue Books List</a></li>
+        <li><a href="@Url.Action("LibrarianStatistics", "LibraryStats")">Statistics</a></li>
+    </ul>
+</div>
+
+<div class="book-container">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var book in Model)
+        {
+            <div class="book-card">
+                <h4>@book.Title</h4>
+                <img src="@Url.Content("~/BookImages/" + book.BookImage)" alt="@book.Title" />
+                <p><strong>Book ID:</strong> @book.BookID</p>
+                <p><strong>Author:</strong> @book.Author</p>
+                <p><strong>Publisher:</strong> @book.Publisher</p>
+                <p><strong>Year:</strong> @book.YearPublished</p>
+                <p><strong>Total:</strong> @book.TotalCopies</p>
+                <p><strong>Available:</strong> @book.AvailableCopies</p>
+                <p><strong>Status:</strong> @(book.Status ? "Available" : "Discontinued")</p>
+                <p>
+                    <a href="@Url.Action("EnterBook", "Librarian", new { id = book.BookID })" class="btn-action">Add</a> |
+                    <a href="@Url.Action("EditBook", "Librarian", new { id = book.BookID })" class="btn-action">Edit</a>
+                </p>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No books available.</p>
+    }
+</div>
+
+<style>
+    body {
+        padding-top: 60px;
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f8f9fa;
+    }
+
+    .navbar {
+        z-index: 1000;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 56px;
+        left: 0;
+        width: 220px;
+        height: calc(100% - 56px);
+        background-color: #f1f1f1;
+        padding: 20px;
+        border-right: 1px solid #ccc;
+    }
+
+        .sidebar h4 {
+            font-size: 20px;
+            text-align: center;
+            color: #004080;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #004080;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin: 10px 0;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: #004080;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+            .sidebar a:hover {
+                background-color: #ddd;
+                font-weight: bold;
+            }
+
+    .book-container {
+        margin-left: 240px;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .book-card {
+        background-color: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+        .book-card:hover {
+            transform: scale(1.02);
+        }
+
+        .book-card img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+    .btn-action {
+        color: #007acc;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+        .btn-action:hover {
+            text-decoration: underline;
+        }
+
+    #requestNotification {
+        display: none;
+    }
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    function updateNotificationCount() {
+        $.get('@Url.Action("GetPendingRequestCount", "PendingRequests")', function (data) {
+            if (data.count > 0) {
+                $('#requestNotification').text(data.count).show();
+            } else {
+                $('#requestNotification').hide();
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        updateNotificationCount();
+        setInterval(updateNotificationCount, 30000);
+    });
+</script>

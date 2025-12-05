@@ -1,0 +1,70 @@
+﻿@model List<DoAnCoSo.Models.ApprovedBorrowingViewModel>
+
+@{
+    ViewBag.Title = "Approved Borrowing Requests";
+    var createdBorrowId = TempData["CreatedBorrowDetail"] as string;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">@ViewBag.Title</h2>
+
+    <a href="@Url.Action("LibrarianDashboard", "Librarian")" class="btn btn-secondary mb-3">
+        ← Back to Dashboard
+    </a>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Borrow ID</th>
+                <th>User ID</th>
+                <th>Approved By</th>
+                <th>Approved Date</th>
+                <th style="width: 180px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Count > 0)
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.BorrowID</td>
+                        <td>@item.UserID</td>
+                        <td>@item.ApprovedBy</td>
+                        <td>@item.ApprovedDate</td>
+                        <td>
+                            @if (item.BorrowID == createdBorrowId)
+                            {
+                                <span class="text-success fw-bold">✓ Detail Created</span>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("CreateBorrowDetail", "Librarian", new { borrowID = item.BorrowID, userID = item.UserID })" class="btn btn-primary btn-sm">
+                                    View Borrow Detail
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">No approved borrow requests found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    window.onload = function () {
+        @if (TempData["Success"] != null)
+        {
+            <text>alert("@TempData["Success"]");</text>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <text>alert("@TempData["Error"]");</text>
+        }
+    };
+</script>

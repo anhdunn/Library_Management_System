@@ -1,0 +1,162 @@
+﻿@model DoAnCoSo.Models.LibrarianStatsViewModel
+@{
+    ViewBag.Title = "Library Dashboard";
+}
+
+<h2 class="dashboard-title">Statistics</h2>
+
+<div class="stats-grid">
+    <a href="@Url.Action("MonthlyBooks", "LibraryStats")" class="stat-card">
+        <div class="icon red"><i class="fas fa-book"></i></div>
+        <div class="stat-info">
+            <p class="label">Total Books</p>
+            <h3>@Model.TotalBooks</h3>
+        </div>
+    </a>
+
+    <a href="@Url.Action("MonthlyUsers", "LibraryStats")" class="stat-card">
+        <div class="icon yellow"><i class="fas fa-users"></i></div>
+        <div class="stat-info">
+            <p class="label">Total Users</p>
+            <h3>@Model.TotalUsers</h3>
+        </div>
+    </a>
+
+    <a href="@Url.Action("MonthlyBorrowed", "LibraryStats")" class="stat-card">
+        <div class="icon green"><i class="fas fa-book-reader"></i></div>
+        <div class="stat-info">
+            <p class="label">Books Borrowed</p>
+            <h3>@Model.CurrentlyBorrowed</h3>
+        </div>
+    </a>
+
+    <a href="@Url.Action("MonthlyOverdue", "LibraryStats")" class="stat-card">
+        <div class="icon blue"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="stat-info">
+            <p class="label">Overdue Books</p>
+            <h3>@Model.OverdueBooks</h3>
+        </div>
+    </a>
+
+    <a href="@Url.Action("MonthlyApproved", "LibraryStats")" class="stat-card">
+        <div class="icon purple"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+            <p class="label">Approved Borrowings</p>
+            <h3>@Model.ApprovedBorrowings</h3>
+        </div>
+    </a>
+
+    <a href="@Url.Action("MonthlyDiscontinued", "LibraryStats")" class="stat-card">
+        <div class="icon gray"><i class="fas fa-ban"></i></div>
+        <div class="stat-info">
+            <p class="label">Discontinued Books</p>
+            <h3>@Model.DiscontinuedBooks</h3>
+        </div>
+    </a>
+</div>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f4f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    .dashboard-title {
+        text-align: center;
+        margin: 30px 0;
+        color: #003366;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+        padding: 40px;
+    }
+
+    .stat-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+        text-align: center;
+        padding: 30px 20px;
+        text-decoration: none;
+        color: #333;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            left: -40%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg, rgba(0, 174, 255, 0.05), rgba(255, 255, 255, 0.05));
+            transform: rotate(15deg);
+            z-index: 0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+    .icon {
+        font-size: 38px;
+        margin-bottom: 14px;
+        padding: 18px;
+        border-radius: 50%;
+        display: inline-block;
+        color: white;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+        z-index: 1;
+        position: relative;
+    }
+
+    .red {
+        background-color: #e74c3c;
+    }
+
+    .yellow {
+        background-color: #f1c40f;
+    }
+
+    .green {
+        background-color: #2ecc71;
+    }
+
+    .blue {
+        background-color: #3498db;
+    }
+
+    .purple {
+        background-color: #9b59b6;
+    }
+
+    .gray {
+        background-color: #7f8c8d;
+    }
+
+    .label {
+        font-size: 16px;
+        color: #777;
+        margin-bottom: 6px;
+    }
+
+    .stat-info h3 {
+        font-size: 30px;
+        margin: 0;
+        color: #003366;
+        font-weight: 600;
+    }
+</style>
+
+<!-- Font Awesome (for icons) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />

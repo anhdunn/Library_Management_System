@@ -1,0 +1,108 @@
+﻿@model List<DoAnCoSo.Models.User>
+
+<h2>User Management</h2>
+
+<p>
+    <a href="@Url.Action("LibrarianDashboard", "Librarian")" class="btn btn-primary">Back</a>
+    <a href="@Url.Action("CreateUser", "Librarian")" class="btn btn-primary">Add New User</a>
+</p>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <thead>
+        <tr style="background-color: #f0f0f0;">
+            <th>UserID</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Create Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.UserID</td>
+                <td>@user.UserEmail</td>
+                <td>@user.UserPhone</td>
+                <td>@user.UserRole</td>
+                <td>@user.UserCreateDate.ToShortDateString()</td>
+                @*<td>@(user.UserStatus ? "Active" : "Inactive")</td>*@
+                <!--<td>
+        <a href="@Url.Action("EditUser", "Librarian", new { id = user.UserID })" class="btn btn-warning" style="margin-right:5px;">Edit</a>-->
+                @*@using (Html.BeginForm("DeleteUser", "User", new { id = user.UserID }, FormMethod.Post, new { onsubmit = "return confirm('Bạn có chắc chắn muốn xóa người dùng này?');", style = "display:inline;" }))
+        {
+            <button type="submit" class="btn btn-danger">Xóa</button>
+        }*@
+                <!--</td>-->
+                <td>
+                    @if (user.UserStatus)
+                    {
+                        <span class="text-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Inactive</span>
+                    }
+                </td>
+                <td>
+                    <a href="@Url.Action("EditUser", "Librarian", new { id = user.UserID })" class="btn btn-warning" style="margin-right:5px;">Edit</a>
+                    @*@using (Html.BeginForm("DeleteUser", "User", new { id = user.UserID }, FormMethod.Post, new { onsubmit = "return confirm('Bạn có chắc chắn muốn xóa người dùng này?');", style = "display:inline;" }))
+            {
+                <button type="submit" class="btn btn-danger">Xóa</button>
+            }*@
+                </td>
+                <td>
+                    @if (user.UserStatus)
+                    {
+                        <a href="@Url.Action("DeactivateUser", "Librarian", new { id = user.UserID })"
+                           class="btn btn-warning btn-sm">Deactivate</a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("ActivateUser", "Librarian", new { id = user.UserID })"
+                           class="btn btn-success btn-sm">Activate</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<style>
+    .btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        color: white;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .btn-primary {
+        background-color: #007acc;
+    }
+
+        .btn-primary:hover {
+            background-color: #005f99;
+        }
+
+    .btn-warning {
+        background-color: #f0ad4e;
+    }
+
+        .btn-warning:hover {
+            background-color: #ec971f;
+        }
+
+    .btn-danger {
+        background-color: #d9534f;
+    }
+
+        .btn-danger:hover {
+            background-color: #c9302c;
+        }
+</style>

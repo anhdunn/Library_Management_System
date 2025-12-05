@@ -1,0 +1,42 @@
+﻿@model List<DoAnCoSo.Models.Notification>
+
+@{
+    ViewBag.Title = "Your Notifications";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">🔔 Your Notifications</h2>
+    <a href="@Url.Action("StudentDashboard", "Student")" class="btn btn-secondary mb-3">
+        ← Back to Dashboard
+    </a>
+    @if (Model != null && Model.Any())
+    {
+        <div class="list-group">
+            @foreach (var item in Model)
+            {
+                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-start @(item.IsRead ? "" : "bg-light")" style="border-radius: 8px;">
+                    <div class="ms-2 me-auto">
+                        <div class="fw-bold text-primary">@item.Title</div>
+                        <div>@item.Message</div>
+                        <small class="text-muted">@item.CreatedDate.ToString("dd/MM/yyyy HH:mm")</small>
+                    </div>
+
+                    @if (!item.IsRead)
+                    {
+                        <a href="@Url.Action("MarkAsRead", "Notification", new { id = item.NotificationID })" class="btn btn-sm btn-outline-success">Mark as read</a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Read</span>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            You have no notifications at the moment.
+        </div>
+    }
+</div>
